@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="tabs">
+        <button class="tab active" data-tab="active" title="Active Tasks" id="tab-active"></button>
+        <button class="tab" data-tab="history" title="History" id="tab-history"></button>
+        <button class="tab" data-tab="settings" title="Settings" id="tab-settings"></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Active Tasks View -->
+      <section id="view-active" class="view active">
+        <div class="add-task-container">
+          <input type="text" id="new-task-input" placeholder="What needs to be done?">
+          <div class="task-options collapse" id="task-options">
+            <input type="datetime-local" id="new-task-time" title="Remind me at">
+            <div id="subtasks-container"></div>
+            <button class="btn btn-secondary btn-sm" id="btn-add-subtask">Add Subtask</button>
+          </div>
+          <button class="btn btn-primary" id="btn-save-task"></button>
+        </div>
+        <div class="task-list" id="active-tasks-list">
+          <div class="loading">Loading tasks...</div>
+        </div>
+      </section>
+
+      <!-- History View -->
+      <section id="view-history" class="view">
+        <h2 class="view-title">Completed Tasks</h2>
+        <div class="task-list" id="history-tasks-list"></div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="view-settings" class="view">
+        <h2 class="view-title">Sync Settings</h2>
+        <div class="form-group">
+          <label for="sync-key">Sync Key (Workspace ID)</label>
+          <input type="text" id="sync-key" placeholder="e.g. personal-v1">
+          <small>Share this with friends to sync. Change it to get a blank slate.</small>
+        </div>
+        
+        <h3 class="view-subtitle">Supabase Connection</h3>
+        <p class="help-text">You need a free Supabase project to enable sync.</p>
+        <div class="form-group">
+          <label for="sb-url">Supabase URL</label>
+          <input type="url" id="sb-url" placeholder="https://xxxx.supabase.co">
+        </div>
+        <div class="form-group">
+          <label for="sb-key">Supabase Anon Key</label>
+          <input type="password" id="sb-key" placeholder="eyJhbG...">
+        </div>
+        
+        <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+        <div id="settings-msg" class="msg"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

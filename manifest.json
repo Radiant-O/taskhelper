@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Sync Task Manager",
+  "version": "1.0",
+  "description": "A beautiful, cross-browser synced task manager with reminders.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://*.supabase.co/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open Task Manager",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
