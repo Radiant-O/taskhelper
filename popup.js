@@ -375,6 +375,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
+    container.appendChild(div);
     renderView();
   }
 
