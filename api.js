@@ -1,4 +1,4 @@
-// api.js - Simple Supabase REST client
+// api.js - Simple Supabase REST client (no alert() — throws errors for callers to handle)
 
 class SupabaseApi {
   constructor() {
@@ -18,7 +18,7 @@ class SupabaseApi {
   }
 
   isConfigured() {
-    return this.url && this.key && this.syncKey;
+    return !!(this.url && this.key && this.syncKey);
   }
 
   get headers() {
@@ -32,72 +32,60 @@ class SupabaseApi {
 
   async fetchTasks() {
     if (!this.isConfigured()) return [];
-    try {
-      const res = await fetch(`${this.url}/rest/v1/tm_tasks?sync_key=eq.${encodeURIComponent(this.syncKey)}&order=created_at.desc`, {
-        headers: this.headers
-      });
-      const data = await res.json();
-      if (!res.ok) {
-         throw new Error(data.message || data.hint || "Supabase Fetch Error");
-      }
-      return data;
-    } catch (e) {
-      alert("Error fetching tasks: " + e.message);
-      return [];
-    }
+    const res = await fetch(
+      `${this.url}/rest/v1/tm_tasks?sync_key=eq.${encodeURIComponent(this.syncKey)}&order=created_at.desc`,
+      { headers: this.headers }
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || data.hint || 'Supabase Fetch Error');
+    return data;
   }
 
   async addTask(task) {
-    if (!this.isConfigured()) return;
-    try {
-      const payload = {
-        sync_key: this.syncKey,
-        title: task.title,
-        datetime: task.datetime || null,
-        is_done: task.is_done || false,
-        subtasks: task.subtasks || []
-      };
-      
-      const res = await fetch(`${this.url}/rest/v1/tm_tasks`, {
-        method: 'POST',
-        headers: this.headers,
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Supabase Insert Error");
-      return data;
-    } catch (e) {
-      alert("Error adding task: " + e.message);
-      throw e;
-    }
+    if (!this.isConfigured()) return null;
+    const payload = {
+      sync_key: this.syncKey,
+      title: task.title,
+      datetime: task.datetime || null,
+      is_done: task.is_done || false,
+      subtasks: task.subtasks || []
+    };
+    const res = await fetch(`${this.url}/rest/v1/tm_tasks`, {
+      method: 'POST',
+      headers: this.headers,
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Supabase Insert Error');
+    return data;
   }
 
   async updateTask(id, updates) {
-    if (!this.isConfigured()) return;
-    try {
-      const res = await fetch(`${this.url}/rest/v1/tm_tasks?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: this.headers,
-        body: JSON.stringify(updates)
-      });
-      return await res.json();
-    } catch (e) {
-      console.error(e);
+    if (!this.isConfigured()) return null;
+    const res = await fetch(`${this.url}/rest/v1/tm_tasks?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: this.headers,
+      body: JSON.stringify(updates)
+    });
+    if (!res.ok) {
+      const data = await res.json();
+      throw new Error(data.message || 'Supabase Update Error');
     }
+    return await res.json();
   }
 
   async deleteTask(id) {
     if (!this.isConfigured()) return;
-    try {
-      await fetch(`${this.url}/rest/v1/tm_tasks?id=eq.${id}`, {
-        method: 'DELETE',
-        headers: this.headers
-      });
-    } catch (e) {
-      console.error(e);
+    const res = await fetch(`${this.url}/rest/v1/tm_tasks?id=eq.${id}`, {
+      method: 'DELETE',
+      headers: this.headers
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.message || 'Supabase Delete Error');
     }
   }
 }
 
-// Global API instance wrapper
+// Global API instance
 const api = new SupabaseApi();
