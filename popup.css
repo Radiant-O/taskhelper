@@ -319,3 +319,71 @@ input:focus {
   gap: 4px;
 }
 
+/* ── Sync Status Bar ─────────────────────────────────────────────── */
+.sync-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid #1e293b;
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-height: 26px;
+  letter-spacing: 0.01em;
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.dot-green  { background: #10b981; box-shadow: 0 0 5px #10b981; }
+.dot-blue   { background: #6366f1; box-shadow: 0 0 5px #6366f1; animation: pulse-blue 1.2s infinite; }
+.dot-yellow { background: #f59e0b; box-shadow: 0 0 5px #f59e0b; }
+.dot-red    { background: #ef4444; }
+.dot-grey   { background: #475569; }
+
+@keyframes pulse-blue {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.sync-bar-text { flex: 1; }
+
+/* ── Pending Badge on Tasks ──────────────────────────────────────── */
+.pending-badge {
+  font-size: 11px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ── Sync Interval Select ────────────────────────────────────────── */
+.select-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid #334155;
+  color: var(--text-primary);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.select-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+

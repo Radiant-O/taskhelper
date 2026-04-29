@@ -11,6 +11,12 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- Sync Status Bar -->
+    <div class="sync-bar" id="sync-bar">
+      <span class="sync-dot dot-grey" id="sync-bar-dot"></span>
+      <span class="sync-bar-text" id="sync-bar-text">Initialising...</span>
+    </div>
+
     <header class="header">
       <div class="tabs">
         <button class="tab active" data-tab="active" title="Active Tasks" id="tab-active"></button>
@@ -61,8 +67,25 @@
           <label for="sb-key">Supabase Anon Key</label>
           <input type="password" id="sb-key" placeholder="eyJhbG...">
         </div>
-        
-        <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+
+        <h3 class="view-subtitle">Sync Frequency</h3>
+        <div class="form-group">
+          <label for="sync-interval">Auto-sync every</label>
+          <select id="sync-interval" class="select-input">
+            <option value="1">1 minute</option>
+            <option value="2">2 minutes</option>
+            <option value="5" selected>5 minutes (default)</option>
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+          <small>Background sync runs even when the popup is closed.</small>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <button id="btn-save-settings" class="btn btn-primary" style="flex:1;">Save Settings</button>
+          <button id="btn-sync-now" class="btn btn-secondary" style="flex:1;">Sync Now</button>
+        </div>
         <div id="settings-msg" class="msg"></div>
       </section>
     </main>
@@ -70,6 +93,7 @@
 
   <script src="icons.js"></script>
   <script src="api.js"></script>
+  <script src="offline_queue.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
